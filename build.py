@@ -16,13 +16,16 @@ def render(s):
  s=re.sub(r'```mermaid\n(.*?)```',graph,s,flags=re.S)
  s=s.replace('\\(','').replace('\\)','').replace('\\(s','s')
  return markdown.markdown(s,extensions=['tables','fenced_code','sane_lists'])
-sections={1: '01 / 先画出记忆的生命周期', 3: '02 / 存储结构与知识组织', 9: '03 / AI Evaluation 实验手册', 15: '04 / 搜索、排序与推荐', 20: '05 / 记忆形成、关联与遗忘', 24: '06 / LLM、Prompt 与 Agent', 28: '07 / 自动学习与优化', 32: '08 / 更广的 AI 知识地图', 37: '09 / 第一讲 · 全景与算法', 66: '10 / 第二讲 · 存储与评估', 69: '11 / 深入探索'}
+sections={1: '01 / 先画出记忆的生命周期', 3: '02 / 存储结构与知识组织', 9: '03 / AI Evaluation 实验手册', 15: '04 / 搜索、排序与推荐', 20: '05 / 记忆形成、关联与遗忘', 24: '06 / LLM、Prompt 与 Agent', 28: '07 / 自动学习与优化', 32: '08 / 更广的 AI 知识地图', 37: '09 / 第一讲 · 全景与算法', 66: '10 / 第二讲 · 存储与评估', 69: '11 / Memory 插件实战', 74: '12 / 对照实验与复盘', 77: '13 / 深入探索'}
 lessons=[]
 for path in sorted(Path('chapters').glob('*.md'),key=lambda p:int(p.stem)):
     title,body=path.read_text().split('\n',1)
     group=sections[max(n for n in sections if n<=int(path.stem))]
     lessons.append(dict(id=path.stem,g=group,t=title.lstrip('# '),p=[body],html=render(body)))
-out=Path('reader.template').read_text().replace('/*DATA*/',json.dumps(lessons,ensure_ascii=False).replace('<','\\u003c'))
+template=Path('reader.template').read_text()
+for name in ('search.js','labs.js'):
+    template=template.replace('/*'+name+'*/',Path(name).read_text())
+out=template.replace('/*DATA*/',json.dumps(lessons,ensure_ascii=False).replace('<','\\u003c'))
 Path('public').mkdir(exist_ok=True)
 Path('public/index.html').write_text(out)
 Path('public/Evaluation.csv').write_bytes(Path('Evaluation.csv').read_bytes())
