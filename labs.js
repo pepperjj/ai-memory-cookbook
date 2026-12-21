@@ -106,7 +106,8 @@ function journal(root){
   }
 }
 function mountLabs(){
-  for (const [id,render] of [['trace-lab',traceLab],['selection-lab',selectionLab],['search-lab',searchLab],['journal',journal]]){
+  for (const [id,render] of [['trace-lab',traceLab],['selection-lab',selectionLab],['search-lab',searchLab],['journal',journal],
+    ['judgment-lab',judgmentLab],['mapping-lab',mappingLab],['regrade-lab',regradeLab],['review-card',reviewCard]]){
     const el=document.getElementById(id)
     if(el) render(el)
   }
