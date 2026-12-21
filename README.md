@@ -1,6 +1,6 @@
 # AI Memory Cookbook
 
-[阅读手册](https://pepperjj.github.io/ai-memory-cookbook/) · [评测集实战](https://pepperjj.github.io/ai-memory-cookbook/#077) · [插件实战](https://pepperjj.github.io/ai-memory-cookbook/#069) · [选择实验](https://pepperjj.github.io/ai-memory-cookbook/#074) · [检索实验](https://pepperjj.github.io/ai-memory-cookbook/#075) · [任务复盘](https://pepperjj.github.io/ai-memory-cookbook/#076)
+[阅读手册](https://pepperjj.github.io/ai-memory-cookbook/) · [通用思考卡](https://pepperjj.github.io/ai-memory-cookbook/#083) · [评测集实战](https://pepperjj.github.io/ai-memory-cookbook/#077) · [插件实战](https://pepperjj.github.io/ai-memory-cookbook/#069) · [选择实验](https://pepperjj.github.io/ai-memory-cookbook/#074) · [检索实验](https://pepperjj.github.io/ai-memory-cookbook/#075) · [任务复盘](https://pepperjj.github.io/ai-memory-cookbook/#076)
 
 用虚构的 Atlas 项目追踪一条记忆从写入到执行的过程。检索实验使用本站公开文章与手工编写的问题，浏览器本地计算，不调用模型。个人笔记保存在当前浏览器，换设备前可以导出 JSON。导入会替换现有记录。
 
@@ -8,7 +8,7 @@
 
 点击「编辑本页」修改 Markdown，或「新增专题」使用下一编号。第一行用 # 写标题，空一行后写正文。支持 Markdown 表格、代码块和现有示例中的简单流程图语法。用 [插件实战](https://pepperjj.github.io/ai-memory-cookbook/#069) 这样的链接跳转，站内可简写为 `[插件实战](#069)`。
 
-记录按原有章节顺序保存。只在末尾追加，下一篇用 083.md，保留编号空缺。保存到 main 或合并修改后，GitHub Actions 自动部署。发布内容和提交历史公开，请使用虚构案例、公开资料和脱敏结果。
+记录按原有章节顺序保存。只在末尾追加，下一篇用 084.md，保留编号空缺。保存到 main 或合并修改后，GitHub Actions 自动部署。发布内容和提交历史公开，请使用虚构案例、公开资料和脱敏结果。
 
 ## 本地构建
 

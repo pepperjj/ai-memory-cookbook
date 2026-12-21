@@ -49,9 +49,18 @@ article li{margin:.45em 0}article :not(pre)>code{font-size:.9em;background:#e7ef
 .eval>div[aria-live]>small{display:block;margin-top:14px}
 @media(min-width:621px){#judgment-lab .sample:has(select){display:grid;grid-template-columns:minmax(0,1fr) 106px;align-items:center;gap:12px}}
 @media(max-width:620px){.eval select{width:100%;font-size:14px}.eval .sample{padding:10px}.eval .sample label{display:block}}
+#thinking-start,#thinking-start button,.note-head{font-size:14px}
+#thinking-start button,#think{background:#14584e;color:#fff}
+#thinking-start button:hover,#think:hover{background:#256c5f}
+.note-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 8px}
+#think{padding:4px 10px}
+#thinking-start{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+body.thinking article pre{white-space:pre-wrap}
+body.thinking #jump button.on{font-weight:650}
+@media print{#jump,.links,#thinking-start,.note-head{display:none}}
 </style>
 <button id=menu>☰ 目录与搜索</button><aside><small>PEPPERJJ　 /　 FIELD GUIDE</small><h2>AI Memory Cookbook</h2><div id=count></div><progress id=bar></progress><input id=q type=search aria-label="搜索全文" placeholder="搜索全文 · 如 Skill、NDCG"><select aria-label="检索方法" id=mode><option value="auto">整句优先 · 无结果时按词项推荐</option><option value="literal">仅整句匹配</option><option value="overlap">词项重合</option><option value="bm25">BM25</option></select><nav></nav></aside>
-<main><div id=jump></div><small id=group></small><h1></h1><div class="links"><a id="edit" target="_blank" rel="noopener">编辑本页 ↗</a>　<a id="new" target="_blank" rel="noopener">＋ 新增专题</a>　<a href="Evaluation.csv">实验模板</a></div><article></article><footer><button id=prev>← 上一节</button><button id=done></button><button id=next>下一节 →</button></footer><label for=notes>我的笔记 · 假设 / 证据 / 下一步</label><textarea id=notes placeholder="记录一个失败现象、两种可能原因，以及哪条证据会改变你的判断…"></textarea><div id=status></div><footer><button id=out>导出学习记录</button><button id=imp>导入学习记录</button><input hidden type=file id=file accept=".json"></footer><small>个人学习站 · 笔记仅保存在本机 · 更换浏览器、移动文件或清理浏览器数据前，请先导出记录。外部阅读需联网。</small></main>
+<main><div id=jump></div><small id=group></small><h1></h1><div class="links"><a id="edit" target="_blank" rel="noopener">编辑本页 ↗</a>　<a id="new" target="_blank" rel="noopener">＋ 新增专题</a>　<a href="Evaluation.csv">实验模板</a></div><article></article><footer><button id=prev>← 上一节</button><button id=done></button><button id=next>下一节 →</button></footer><div class="note-head"><label for=notes>我的笔记 · 假设 / 证据 / 下一步</label><button id="think" title="在当前章节笔记末尾添加七个问题">＋ 思考卡</button></div><textarea id=notes placeholder="记录一个失败现象、两种可能原因，以及哪条证据会改变你的判断…"></textarea><div id=status></div><footer><button id=out>导出学习记录</button><button id=imp>导入学习记录</button><input hidden type=file id=file accept=".json"></footer><small>个人学习站 · 笔记仅保存在本机 · 更换浏览器、移动文件或清理浏览器数据前，请先导出记录。外部阅读需联网。</small></main>
 <script>
 const L=/*DATA*/, $=s=>document.querySelector(s),key='pepperCookbook',empty=()=>({i:L.findIndex(l=>l.id==="069"),d:[],n:{}})
 /*search.js*/
@@ -84,19 +93,41 @@ function nav(){
   }
   if(!n.children.length)n.textContent='没有匹配结果，试试其他关键词。'
 $('#count').textContent='已完成 '+S.d.length+' / '+L.length;$('#bar').value=S.d.length/L.length;$('#done').textContent=S.d.includes(S.i)?'✓ 已学完 · 撤销':'标为学完'}
-function show(i){S.i=i;let l=L[i];document.title=l.t+' · AI Memory Cookbook';document.body.classList.toggle('journal',['076','082'].includes(l.id));document.body.classList.toggle('guide',['069','077'].includes(l.id));$('#edit').href='https://github.com/pepperjj/ai-memory-cookbook/edit/main/chapters/'+l.id+'.md';$('#new').href='https://github.com/pepperjj/ai-memory-cookbook/new/main/chapters?filename='+String(Math.max(...L.map(x=>+x.id),68)+1).padStart(3,'0')+'.md&value='+encodeURIComponent('# 新专题\n\n## 一次具体的失败与验收条件\n\n## 沿源码或流程找最早偏差\n\n## 两种解释和能推翻各自的反例\n\n## 检查答案表、比较单位与对照条件\n\n## 实测反馈、回归与下一次选择\n\n## 参考资料');let a=$('article');a.replaceChildren();$('#group').textContent=l.g;$('h1').textContent=l.t
+function show(i){S.i=i;let l=L[i];document.title=l.t+' · AI Memory Cookbook';document.body.classList.toggle('thinking',l.id==='083');document.body.classList.toggle('journal',['076','082','083'].includes(l.id));document.body.classList.toggle('guide',['069','077'].includes(l.id));$('#edit').href='https://github.com/pepperjj/ai-memory-cookbook/edit/main/chapters/'+l.id+'.md';$('#new').href='https://github.com/pepperjj/ai-memory-cookbook/new/main/chapters?filename='+String(Math.max(...L.map(x=>+x.id),68)+1).padStart(3,'0')+'.md&value='+encodeURIComponent('# 新专题\n\n## 一次具体的失败与验收条件\n\n## 沿源码或流程找最早偏差\n\n## 两种解释和能推翻各自的反例\n\n## 检查答案表、比较单位与对照条件\n\n## 实测反馈、回归与下一次选择\n\n## 参考资料');let a=$('article');a.replaceChildren();$('#group').textContent=l.g;$('h1').textContent=l.t
 for(const b of document.querySelectorAll('#jump button'))b.classList.toggle('on',b.dataset.id===(+l.id>=77 && +l.id<=82?'077':+l.id>=69 && +l.id<=73?'069':l.id))
 a.innerHTML=l.html
 for(const table of a.querySelectorAll('table')){const box=document.createElement('div');box.className='wide';table.before(box);box.append(table)}
 mountLabs()
-$('#notes').value=S.n[i]||'';$('#prev').disabled=!i;$('#next').disabled=i===L.length-1;$('aside').classList.remove('show');nav();if(!$('#q').value && i===byID.get('069'))$('nav').scrollTop=0;else $('nav .on')?.scrollIntoView({block:'nearest'});window.scrollTo(0,0);save()}
+const start=$('#thinking-start')
+if(start){
+  add(start,'button','＋ 在本页笔记中练一次').onclick=appendThinkingCard
+  add(start,'small','也可以在任意一课的笔记里插入这张卡。')
+}
+$('#notes').style.minHeight='';$('#notes').value=S.n[i]||'';$('#prev').disabled=!i;$('#next').disabled=i===L.length-1;$('aside').classList.remove('show');nav();if(!$('#q').value && i===byID.get('069'))$('nav').scrollTop=0;else $('nav .on')?.scrollIntoView({block:'nearest'});window.scrollTo(0,0);save()}
 $('#q').oninput=$('#mode').onchange=()=>{nav();$('nav').scrollTop=0};$('#menu').onclick=()=>$('aside').classList.toggle('show')
 $('#prev').onclick=()=>go(L[S.i-1].id);$('#next').onclick=()=>go(L[S.i+1].id)
+function appendThinkingCard(){
+  const template=L[byID.get('083')]?.p[0].match(/```text\s+([\s\S]*?)```/)?.[1].trim()
+  if(!template){$('#status').textContent='未找到思考卡提纲，请查看思考卡章节。';return}
+  const n=$('#notes')
+  const title=L[S.i].id==='083'?'自由练习':L[S.i].t
+  const prefix=n.value+(n.value?'\n\n':'')+'【'+new Date().toLocaleDateString()+' · '+title+'】\n'
+  const questions=template.split('\n')
+  n.value=prefix+questions.join('\n\n')+'\n'
+  n.dispatchEvent(new Event('input'))
+  n.style.minHeight='360px'
+  n.focus({preventScroll:true})
+  const first=prefix.length+questions[0].length+1
+  n.setSelectionRange(first,first)
+  n.scrollTop=Math.max(0,n.scrollHeight-questions.length*72)
+  n.scrollIntoView({block:'center'})
+}
+$('#think').onclick=appendThinkingCard
 $('#notes').oninput=e=>{S.n[S.i]=e.target.value;save()}
 $('#done').onclick=()=>{S.d=S.d.includes(S.i)?S.d.filter(i=>i!==S.i):[...S.d,S.i];nav();save()}
 $('#out').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='Memory-study.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('#imp').onclick=()=>$('#file').click();$('#file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!valid(x))throw Error();if(confirm('用导入文件替换当前进度和笔记？')){S=x;go(L[S.i].id)}}catch{alert('无法读取学习记录')};e.target.value=''}
-for(const [title,id] of [['插件实战','069'],['评测集实战','077'],['MMR 实验','074'],['检索实验','075'],['任务复盘','076'],['知识全景','037'],['存储示例','066'],['AI Evaluation','067'],['24 周计划','061'],['36 节实践课','001']]) {
+for(const [title,id] of [['思考卡','083'],['插件实战','069'],['评测集实战','077'],['MMR 实验','074'],['检索实验','075'],['任务复盘','076'],['知识全景','037'],['存储示例','066'],['AI Evaluation','067'],['24 周计划','061'],['36 节实践课','001']]) {
   const b=add($('#jump'),'button',title);b.dataset.id=id;b.onclick=()=>go(id)
 }
 function go(id,clear=true){
