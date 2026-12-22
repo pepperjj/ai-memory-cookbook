@@ -1,5 +1,5 @@
 function mountContext(){
-  const root = document.querySelector('article :is(#gate-lab,#fields-lab,#window-lab,#paired-lab)')
+  const root = document.querySelector('article :is(#gate-lab,#fields-lab,#window-lab,#paired-lab,#assembly-lab,#factor-lab)')
   if(!root) return
   root.className='lab context'
   const line=(tag,t)=>add(root,tag,t)
@@ -135,6 +135,74 @@ function mountContext(){
     }
     btn.onclick=()=>{shown=!shown;draw()}
     pick.onchange=()=>{shown=false;draw()}
+    draw()
+  }
+  if(root.id==='assembly-lab'){
+    line('strong','组装 Atlas 的下一次模型请求')
+    const turn=selectList('观察哪次调用？',['R1 · 用户提交任务','R2 · 查询笔记之后','R3 · 读取变更之后'])
+    const policy=selectList('资料交付方式',['完整保留','查询只返回空列表','R3 用摘要替代查询记录'])
+    const box=report()
+    const details=line('details','')
+    add(details,'summary','展开当前请求 JSON')
+    const preview=add(details,'pre','')
+    const tools=[['lookup_note','查询当前项目的写作约定'],['read_diff','读取当前变更']].map(([name,description])=>({
+      type:'function',function:{name,description,parameters:{type:'object',properties:{}}}
+    }))
+    function draw(){
+      const stage=turn.selectedIndex
+      const empty=policy.selectedIndex===1
+      const shortened=policy.selectedIndex===2 && stage===2
+      const messages=[]
+      function push(role,content){ messages.push({role,content}) }
+      function pair(id,name,content){
+        messages.push({role:'assistant',tool_calls:[{id,type:'function',function:{name,arguments:'{}'}}]})
+        messages.push({role:'tool',tool_call_id:id,content})
+      }
+      push('developer','只起草。用户本轮已指定语言就按本轮要求，否则参考项目偏好。')
+      push('developer','如果缺少写作约定，可以查项目笔记。')
+      push('user','帮我起草 Atlas 的 MR 描述。')
+      if(shortened) push('assistant','旧对话摘要：已查询项目笔记。')
+      else if(stage>=1) pair('n1','lookup_note',empty?'[]':'e2：Atlas 的 MR 默认中文，允许本次覆盖。')
+      if(stage===2) pair('d1','read_diff','修复重复导出。')
+      box.replaceChildren()
+      add(box,'strong','R'+(stage+1)+' · '+messages.length+' 条消息 · '+tools.length+' 个工具定义')
+      messages.forEach((m,i)=>{
+        const row=add(box,'div','')
+        add(row,'b',m.role+'  ')
+        add(row,'span',m.content||m.tool_calls[0].function.name+'()')
+        if(stage && i>=messages.length-2) row.className='hit'
+      })
+      add(box,'small',stage===0?'只看到能力，e2 还没出现。试着切到 R2。':shortened?'最初查到过 e2，但摘要只保留了查询动作，语言依据丢失。':empty?'搜索已执行。空列表没有提供任何语言依据。':stage===1?'e2 已出现，还缺本次变更。':'e2 和变更都在。接下来需要独立验收草稿。')
+      preview.textContent=JSON.stringify({messages,tools},null,2)
+    }
+    root.oninput=draw
+    draw()
+  }
+  if(root.id==='factor-lab'){
+    line('strong','四组各 100 题 · 虚构的任务通过数')
+    const inputs=['A · 关提醒，隐藏','B · 开提醒，隐藏','C · 关提醒，交付','D · 开提醒，交付'].map((label,i)=>slider(label,0,100,[78,76,80,84][i],1))
+    const box=report()
+    const signed=n=>n>0?'+'+n:String(n)
+    function draw(){
+      const [a,b,c,d]=inputs.map(input=>Number(input.value))
+      const interaction=d-c-(b-a)
+      box.replaceChildren()
+      for(const [label,value] of [['D − C  正常时加提醒',d-c],['B − A  隐藏时加提醒',b-a],['D − B  有提醒时交付',d-b],['C − A  无提醒时交付',c-a]]){
+        const row=add(box,'div','')
+        row.className='row'
+        add(row,'span',label)
+        add(row,'b',signed(value)+' 个百分点')
+      }
+      add(box,'strong','交互效应 '+signed(interaction)+' 个百分点')
+      add(box,'small',interaction===0?'在这个尺度下，两种交付条件里提醒效果相同。':'试把 D 改到与 C 相同，再看交互效应。也可以调节其他组，找出提醒在两个条件下都降低通过率的例子。')
+    }
+    root.oninput=draw
+    add(root,'button','还原示例').onclick=()=>{
+      inputs.forEach((input,i)=>{
+        input.value=[78,76,80,84][i]
+        input.dispatchEvent(new Event('input',{bubbles:true}))
+      })
+    }
     draw()
   }
 }
