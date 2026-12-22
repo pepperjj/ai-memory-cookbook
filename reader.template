@@ -93,7 +93,7 @@ function nav(){
   n.replaceChildren()
   let g, method=mode==='auto'?'literal':mode
   let ids=search(q,method)
-  if(!q)ids=[...ids.filter(id=>+id>=69 && +id<=96),...ids.filter(id=>+id<69 || +id>96)]
+  if(!q)ids=[...ids.filter(id=>+id>=69 && +id<=97),...ids.filter(id=>+id<69 || +id>97)]
   if(q && mode==='auto' && !ids.length){
     method='overlap'
     ids=search(q,method)
@@ -109,13 +109,14 @@ function nav(){
   if(!n.children.length)n.textContent='没有匹配结果，试试其他关键词。'
 $('#count').textContent='已完成 '+S.d.length+' / '+L.length;$('#bar').value=S.d.length/L.length;$('#done').textContent=S.d.includes(S.i)?'✓ 已学完 · 撤销':'标为学完'}
 function show(i){S.i=i;let l=L[i];document.title=l.t+' · AI Memory Cookbook';document.body.classList.toggle('thinking',l.id==='083');document.body.classList.toggle('journal',['076','082','083'].includes(l.id));document.body.classList.toggle('guide',['069','077'].includes(l.id));$('#edit').href='https://github.com/pepperjj/ai-memory-cookbook/edit/main/chapters/'+l.id+'.md';$('#new').href='https://github.com/pepperjj/ai-memory-cookbook/new/main/chapters?filename='+String(Math.max(...L.map(x=>+x.id),68)+1).padStart(3,'0')+'.md&value='+encodeURIComponent('# 新专题\n\n## 一次具体的失败与验收条件\n\n## 沿源码或流程找最早偏差\n\n## 两种解释和能推翻各自的反例\n\n## 检查答案表、比较单位与对照条件\n\n## 实测反馈、回归与下一次选择\n\n## 参考资料');let a=$('article');a.replaceChildren();$('#group').textContent=l.g;$('h1').textContent=l.t
-for(const b of document.querySelectorAll('#jump button'))b.classList.toggle('on',b.dataset.id===(+l.id>=94 && +l.id<=96?'094':+l.id>=89 && +l.id<=93?'089':+l.id>=84 && +l.id<=88?'084':+l.id>=77 && +l.id<=82?'077':+l.id>=69 && +l.id<=73?'069':l.id))
+for(const b of document.querySelectorAll('#jump button'))b.classList.toggle('on',b.dataset.id===(+l.id>=94 && +l.id<=97?'094':+l.id>=89 && +l.id<=93?'089':+l.id>=84 && +l.id<=88?'084':+l.id>=77 && +l.id<=82?'077':+l.id>=69 && +l.id<=73?'069':l.id))
 a.innerHTML=l.html
 for(const table of a.querySelectorAll('table')){const box=document.createElement('div');box.className='wide';table.before(box);box.append(table)}
 mountLabs()
 mountContext()
 mountPreference()
 mountProject()
+mountLookup()
 const start=$('#thinking-start')
 if(start){
   add(start,'button','＋ 在本页笔记中练一次').onclick=appendThinkingCard
